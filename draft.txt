@@ -1,0 +1,70 @@
+Cách client sẽ gửi
+Swagger UI và các client sẽ gửi như:
+files[0] = front.jpg
+descriptions[0] = Ảnh mặt trước CMND
+
+files[1] = back.jpg
+descriptions[1] = Ảnh mặt sau CMND
+
+Backend chỉ cần loop theo index để ghép đúng:
+files[i]  <-> descriptions[i]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. Vì sao Parameters trống?
+Trong OpenAPI 3:
+Parameters chỉ dùng cho:
+query (?a=1)
+path (/users/{id})
+header
+cookie
+
+curl là một công cụ dòng lệnh (command-line tool) dùng để gửi HTTP request đến server — giống Postman, nhưng chạy trong terminal.
+
+CORS (Cross-Origin Resource Sharing) là cơ chế bảo mật của trình duyệt để ngăn một website gọi lén API của một domain khác.
+“Không cho website A gọi API của website B, trừ khi B cho phép.”
+-> Đó chính là CORS.
+
+Vì trong OpenAPI:
+tags phải là array of strings, Nghĩa là: 1 API có thể thuộc nhiều nhóm
+
+Trong Swagger / OpenAPI, mục schemas là nơi định nghĩa các “kiểu dữ liệu chuẩn” cho request và response của API
+encoding dùng để mô tả cách gửi multipart/form-data cho từng field.
+
+explode: true là gì?
+Nó áp dụng khi field là array.
+-> Mỗi phần tử array = 1 field
+files: [file1, file2]
+Với explode: true, Swagger sẽ gửi:
+-F "files=@a.jpg"
+-F "files=@b.jpg"
+Thay vì:
+-F "files=@a.jpg,b.jpg"
